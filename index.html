@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Interactive Rating Component</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Rating State -->
+        <div id="ratingState">
+
+            <div class="icon">
+                <img src="https://raw.githubusercontent.com/frontendmentorio/interactive-rating-component/main/images/icon-star.svg"
+                     alt="star" />
+            </div>
+
+            <h1>How did we do?</h1>
+
+            <p>
+                Please let us know how we did with your support request.
+                All feedback is appreciated to help us improve our offering!
+            </p>
+
+            <div class="ratings">
+                <button class="rating-btn">1</button>
+                <button class="rating-btn">2</button>
+                <button class="rating-btn">3</button>
+                <button class="rating-btn">4</button>
+                <button class="rating-btn">5</button>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">
+                Submit
+            </button>
+
+        </div>
+
+        <!-- Thank You State -->
+        <div class="thank-you" id="thankYouState">
+
+            <img src="https://raw.githubusercontent.com/frontendmentorio/interactive-rating-component/main/images/illustration-thank-you.svg"
+                 alt="thank you" />
+
+            <div class="selected" id="selectedRating">
+                You selected 0 out of 5
+            </div>
+
+            <h2>Thank you!</h2>
+
+            <p>
+                We appreciate you taking the time to give a rating.
+                If you ever need more support, don’t hesitate to get in touch!
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+        const ratingButtons = document.querySelectorAll(".rating-btn");
+        const submitBtn = document.getElementById("submitBtn");
+        const ratingState = document.getElementById("ratingState");
+        const thankYouState = document.getElementById("thankYouState");
+        const selectedRating = document.getElementById("selectedRating");
+
+        let currentRating = null;
+
+        ratingButtons.forEach(button => {
+            button.addEventListener("click", () => {
+
+                ratingButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+                currentRating = button.textContent;
+            });
+        });
+
+        submitBtn.addEventListener("click", () => {
+
+            if (!currentRating) return;
+
+            selectedRating.textContent =
+                `You selected ${currentRating} out of 5`;
+
+            ratingState.style.display = "none";
+            thankYouState.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

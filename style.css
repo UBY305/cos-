@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(216, 12%, 8%);
+    font-family: "Overpass", sans-serif;
+    padding: 1.5rem;
+    color: white;
+}
+
+.card {
+    width: 100%;
+    max-width: 410px;
+    background: linear-gradient( 180deg, hsl(213, 19%, 18%), hsl(216, 12%, 14%) );
+    border-radius: 1.8rem;
+    padding: 2rem;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    background: hsl(213, 19%, 22%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+    .icon img {
+        width: 18px;
+    }
+
+h1,
+h2 {
+    margin-bottom: 1rem;
+}
+
+p {
+    color: hsl(217, 12%, 63%);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.ratings {
+    display: flex;
+    justify-content: space-between;
+    margin: 2rem 0;
+    gap: 0.8rem;
+}
+
+.rating-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: hsl(213, 19%, 22%);
+    color: hsl(217, 12%, 63%);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 16px;
+}
+
+    .rating-btn:hover,
+    .rating-btn:focus {
+        background: hsl(25, 97%, 53%);
+        color: white;
+        outline: none;
+    }
+
+    .rating-btn.active {
+        background: hsl(217, 12%, 63%);
+        color: white;
+    }
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 2rem;
+    padding: 1rem;
+    background: hsl(25, 97%, 53%);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+    .submit-btn:hover,
+    .submit-btn:focus {
+        background: white;
+        color: hsl(25, 97%, 53%);
+    }
+
+.thank-you {
+    display: none;
+    text-align: center;
+}
+
+    .thank-you img {
+        margin-bottom: 2rem;
+        width: 160px;
+    }
+
+.selected {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: hsl(213, 19%, 22%);
+    color: hsl(25, 97%, 53%);
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    font-size: 14px;
+}
+
+@media (max-width: 450px) {
+    .card {
+        padding: 1.5rem;
+    }
+
+    .rating-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
